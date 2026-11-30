@@ -86,6 +86,7 @@
         "type": { "enum": ["hero", "highlights", "page-header", "contact-block", "pricing"] },
         "heading": { "type": "string", "minLength": 1 },
         "subheading": { "type": "string" },
+        "accentSuffix": { "type": "string", "minLength": 1 },
         "body": { "type": "string" },
         "ctaKey": { "enum": ["primary", "secondary"] },
         "items": {
@@ -96,6 +97,7 @@
             "properties": {
               "title": { "type": "string", "minLength": 1 },
               "body": { "type": "string", "minLength": 1 },
+              "icon": { "type": "string", "minLength": 1 },
               "price": { "type": "string", "minLength": 1 },
               "priceSuffix": { "type": "string" },
               "badge": { "type": "string", "minLength": 1 },
@@ -109,7 +111,7 @@
               "ctaLabel": { "type": "string", "minLength": 1 }
             },
             "additionalProperties": false,
-            "$comment": "Union van item-velden per sectietype: highlights gebruikt title+body, pricing gebruikt title+price+features+ctaKey (+optioneel priceSuffix, badge, featured, ctaLabel; de cta-href komt uit de globale cta-whitelist, alleen same-origin paden). De verplichte velden per type staan in de allOf-branches hieronder."
+            "$comment": "Union van item-velden per sectietype: highlights gebruikt title+body (+optioneel icon), pricing gebruikt title+price+features+ctaKey (+optioneel priceSuffix, badge, featured, ctaLabel; de cta-href komt uit de globale cta-whitelist, alleen same-origin paden). De verplichte velden per type staan in de allOf-branches hieronder."
           }
         }
       },

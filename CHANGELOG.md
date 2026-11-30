@@ -7,6 +7,27 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - **Sync-checkboxsemantiek:** `[ ]` = sync/test voor die variant is nog niet uitgevoerd; `[x]` = uitgevoerd, met vermelding van het type (`bronwijziging`, `documentatie-sync`, `staging-geverifieerd`, `live-deployed`). Wie de wijziging doorvoert, vinkt af — met verwijzing naar de commit of PR waar dat vastligt.
 - Een open `[ ]`-vinkje bij een variant **blokkeert** een live-wissel naar die variant totdat de sync is uitgevoerd en afgevinkt (zie het wissel-overzicht in `STATUS.md`, stap 1).
 
+## [2026-11-30] - Ronde 1: design-sync met de originele one-pager (accent-hero, icoon-USP's, strakkere prijaskaarten)
+### auteur
+- Vibe (regisseur/bouwer) — in opdracht van Ben TurnOK (projecteigenaar); volledig via GitHub API; issue #2.
+### reden
+- De Variant A-render week visueel af van het origineel uit `bbss-2911-nieuw-test-vibe` (gecentreerde hero met accent-regel, USP-kaarten met icoon, prijaskaarten met absolute badge en featured-opmaak, knoppen in krachtiger blauw). Opdracht van Ben: de nieuwe versie meer op het origineel laten lijken én strakker/mooier maken dan het origineel.
+### Toegevoegd
+- **Basis 0 tokens:** nieuwe tokens `action` (#0b6cff, knoppen zoals het origineel), `actionContrast` (#ffffff), `actionHover` (#0958c8), `surfaceFeatured` (#182949, featured-prijaskaart zoals het origineel) en `radius.xl` (16px); `tokens.css` opnieuw gegenereerd.
+- **Schema (union-patroon, geen nieuwe verplichte velden):** optioneel `accentSuffix` op hero (laatste kopzin in de accentkleur) en optioneel `icon` op highlights-items (icoon-chip).
+- **Content:** hero gesplitst in `heading` "Alles voor uw bedrijf." + `accentSuffix` "Automatisch."; highlights-items met icoon (🤖/🌐/💬) zoals het origineel.
+- **Variant A:** `render.mjs` rendert de accent-regel en de icoon-chip; `allowlist.mjs` neemt `accentSuffix` en `icon` op in de publieke whitelist; `theme.css` herbouwd: gecentreerde hero met subtiele radial-glow, icoon-chips (tint via `color-mix` op token-kleur), USP-kaarten met hover-lift, prijaskaarten met absolute badge-pill, featured-surface, checkmarks bij pakketkenmerken (CSS-content, geen client-side JS), knoppen in actieblauw met hover/focus-staat, header met backdrop-blur. Uitsluitend tokens + losse classnamen; geen eigen waarden in theme.css.
+- **Validatie/tests:** `validate-content.mjs` valideert `accentSuffix` en highlights-itemvelden (verplicht `title`+`body`, optioneel `icon`, geen onbekende velden); nieuw `variant-a-static/test/design.test.mjs` (accent-render, hero-zonder-accent, icoon-render, DTO-whitelist/leak-tests).
+### Bewuste keuzes
+- De emoji-iconen uit het origineel zijn wél overgenomen (als optioneel `icon`-veld in de content, gerenderd in een strakke chip); het jaar-script uit het origineel blijft weg (geen client-side JS; het copyright-jaar is geen contentveld geworden).
+- De ✅-vinkjes uit de originele kenmerkenlijsten zijn vervangen door een CSS-checkmark (content blijft data, opmaak zit in de variant).
+- De featured-kleur #182949 en het knopblauw #0b6cff zijn als tokens in Basis 0 opgenomen (via het tokenpad, geen eigen waarden in de variant).
+- Knoppen gebruiken `action`-tokens; accentkleur `primary` (#4da3ff) blijft voor accent-tekst, borders en badge (zoals in het origineel).
+### Sync-status naar varianten
+- [x] Variant A (Statisch / SSG) — bronwijziging (tokens, schema, content, renderer, thema, allowlist, validator en tests in dezelfde commit; lokaal volledig groen)
+- [ ] Variant B (WordPress) — n.v.t. (standby; bij een latere B-ronde mapt de accent-hero naar een CrocoBuilder-hero en de icoon-chips naar infobox-iconen)
+- [ ] Variant C (Framework) — n.v.t. (standby; geen basis-0-sync deze ronde)
+
 ## [2026-11-30] - Klantkopie aangemaakt: BBs Solutions (herkomst: agency-starter-4layers)
 ### auteur
 - Vibe (regisseur/bouwer) — in opdracht van Ben TurnOK (projecteigenaar); volledig via GitHub API.

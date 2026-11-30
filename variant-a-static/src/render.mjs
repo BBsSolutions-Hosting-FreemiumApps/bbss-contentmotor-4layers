@@ -16,8 +16,13 @@ const renderSection = (s, cta) => {
       // Onbekende ctaKey → fail-fast (gooien), geen stille fallback naar primary.
       const c = cta[s.ctaKey];
       if (!c) throw new Error(`onbekende ctaKey "${s.ctaKey}" in sectie "hero" — voeg de cta toe aan cta in pages.json (of kies een bestaande key)`);
+      // Optioneel accentSuffix: de laatste zin van de hero-kop in de accentkleur (zoals de
+      // originele one-pager); zonder het veld rendert de kop gewoon als één geheel.
+      const heading = s.accentSuffix
+        ? `${escapeHtml(s.heading)}<br><span class="accent">${escapeHtml(s.accentSuffix)}</span>`
+        : escapeHtml(s.heading);
       return `<section class="hero">
-  <h1>${escapeHtml(s.heading)}</h1>
+  <h1>${heading}</h1>
   <p>${escapeHtml(s.subheading)}</p>
   <a class="cta" href="${escapeHtml(c.href)}">${escapeHtml(c.label)}</a>
 </section>`;
@@ -26,7 +31,7 @@ const renderSection = (s, cta) => {
       return `<section class="highlights">
   <h2>${escapeHtml(s.heading)}</h2>
   <ul>
-    ${(s.items ?? []).map((i) => `    <li><h3>${escapeHtml(i.title)}</h3><p>${escapeHtml(i.body)}</p></li>`).join('\n')}
+    ${(s.items ?? []).map((i) => `    <li>${i.icon ? `<span class="highlight-icon">${escapeHtml(i.icon)}</span>` : ''}<h3>${escapeHtml(i.title)}</h3><p>${escapeHtml(i.body)}</p></li>`).join('\n')}
   </ul>
 </section>`;
     case 'page-header':

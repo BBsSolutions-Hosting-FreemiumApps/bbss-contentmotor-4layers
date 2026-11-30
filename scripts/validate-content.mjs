@@ -87,7 +87,9 @@ if (isMain) {
   };
   const pricingItemRequired = ['title', 'price', 'features', 'ctaKey'];
   const pricingItemAllowed = new Set([...pricingItemRequired, 'priceSuffix', 'badge', 'featured', 'ctaLabel']);
-  const allowedSectionKeys = new Set(['type', 'heading', 'subheading', 'body', 'ctaKey', 'items']);
+  const highlightsItemRequired = ['title', 'body'];
+  const highlightsItemAllowed = new Set([...highlightsItemRequired, 'icon']);
+  const allowedSectionKeys = new Set(['type', 'heading', 'subheading', 'accentSuffix', 'body', 'ctaKey', 'items']);
   for (const p of pages.pages) {
     for (const f of ['id', 'slug', 'title', 'description', 'sections'])
       if (!(f in p)) fail(`pagina "${p.id ?? '?'}" : verplicht veld "${f}" ontbreekt`);
@@ -101,6 +103,20 @@ if (isMain) {
       for (const f of required[s.type]) if (!(f in s)) fail(`pagina "${p.id}": sectie "${s.type}" mist verplicht veld "${f}"`);
       for (const k of Object.keys(s)) if (!allowedSectionKeys.has(k)) fail(`pagina "${p.id}": sectie "${s.type}" heeft onbekend veld "${k}"`);
       if (s.ctaKey && !pages.cta[s.ctaKey]) fail(`pagina "${p.id}": ctaKey "${s.ctaKey}" bestaat niet in cta`);
+      // Hero: optioneel accentSuffix (niet-lege string) voor de accentkleur-regel in de kop.
+      if (s.type === 'hero' && s.accentSuffix !== undefined && (typeof s.accentSuffix !== 'string' || !s.accentSuffix.trim()))
+        fail(`pagina "${p.id}": hero-accentSuffix moet een niet-lege string zijn`);
+      // Highlights-items: verplicht title+body, optioneel icon (niet-lege string), geen onbekende velden.
+      if (s.type === 'highlights') {
+        if (!Array.isArray(s.items) || s.items.length < 1)
+          fail(`pagina "${p.id}": highlights-sectie moet minimaal één item hebben`);
+        for (const it of s.items) {
+          for (const f of highlightsItemRequired) if (!(f in it)) fail(`pagina "${p.id}": highlights-item mist verplicht veld "${f}"`);
+          for (const k of Object.keys(it)) if (!highlightsItemAllowed.has(k)) fail(`pagina "${p.id}": highlights-item heeft onbekend veld "${k}"`);
+          if (it.icon !== undefined && (typeof it.icon !== 'string' || !it.icon.trim()))
+            fail(`pagina "${p.id}": highlights-item "${it.title ?? '?'}" heeft een leeg icon`);
+        }
+      }
       // Pricing-items: verplichte velden, geen onbekende velden, features = niet-lege strings,
       // item-ctaKey moet bestaan in de globale cta-whitelist (href is altijd same-origin).
       if (s.type === 'pricing') {

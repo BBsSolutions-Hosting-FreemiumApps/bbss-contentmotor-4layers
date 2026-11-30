@@ -8,12 +8,14 @@ const NAV_FIELDS = ['label', 'slug'];
 const CTA_FIELDS = ['label', 'href'];
 const PAGE_FIELDS = ['id', 'slug', 'title', 'description', 'sections'];
 const ITEM_FIELDS = ['title', 'body'];
-// Pricing-items (sectietype "pricing") hebben eigen velden; de cta-href komt uit de globale
+// Highlights-items (sectietype "highlights") hebben een optioneel icoon (emoji/kort teken,
+// geen client-side JS); pricing-items hebben eigen velden; de cta-href komt uit de globale
 // cta-whitelist (same-origin), het optionele ctaLabel is alleen de zichtbare knoptekst.
+const HIGHLIGHTS_ITEM_FIELDS = ['title', 'body', 'icon'];
 const PRICING_ITEM_FIELDS = ['title', 'price', 'priceSuffix', 'badge', 'featured', 'features', 'ctaKey', 'ctaLabel'];
-const ITEM_FIELDS_BY_TYPE = { pricing: PRICING_ITEM_FIELDS };
+const ITEM_FIELDS_BY_TYPE = { highlights: HIGHLIGHTS_ITEM_FIELDS, pricing: PRICING_ITEM_FIELDS };
 const SECTION_FIELDS = {
-  hero: ['type', 'heading', 'subheading', 'ctaKey'],
+  hero: ['type', 'heading', 'accentSuffix', 'subheading', 'ctaKey'],
   highlights: ['type', 'heading', 'items'],
   'page-header': ['type', 'heading', 'subheading'],
   'contact-block': ['type', 'heading', 'body'],

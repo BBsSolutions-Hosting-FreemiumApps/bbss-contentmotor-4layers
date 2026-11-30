@@ -4,6 +4,10 @@
  * :root-variabelen (gegenereerd uit tokens.json), zodat Variant B/C geen variant-A-layout erven.
  * Wijzig tokens NOOIT hier — pas basis-0/tokens/tokens.json aan en regenereer tokens.css
  * met: node scripts/generate-tokens-css.mjs
+ *
+ * Ronde 1 (design-sync met de originele one-pager): gecentreerde hero met accent-regel,
+ * icoon-chips op de USP-kaarten, prijaskaarten met absolute badge-pill en featured-surface,
+ * actieblauwe knoppen met hover/lift — uitsluitend tokens, alleen losse classnamen.
  */
 
 body {
@@ -13,13 +17,27 @@ body {
   font-family: var(--font-sans);
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 header {
   position: sticky;
   top: 0;
   z-index: var(--z-header);
-  background: var(--color-surface);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--color-border);
   padding: var(--space-4) var(--space-6);
 }
@@ -32,6 +50,19 @@ footer nav {
   margin: 0 auto;
 }
 
+header nav a,
+footer nav a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+header nav a:hover,
+header nav a:focus,
+footer nav a:hover,
+footer nav a:focus {
+  color: var(--color-text);
+}
+
 .hero,
 .highlights,
 .page-header,
@@ -42,34 +73,73 @@ footer nav {
   padding: var(--space-8) var(--space-6);
 }
 
-.hero h1,
 .page-header h1 {
   margin: 0 0 var(--space-4);
   font-size: var(--font-size-2xl);
   line-height: var(--line-height-tight);
 }
 
-.hero p,
 .page-header p {
   margin: 0 0 var(--space-6);
   font-size: var(--font-size-lg);
   color: var(--color-text-muted);
 }
 
+/* Hero: gecentreerd zoals het origineel, met optionele accent-regel (.accent via accentSuffix). */
+
+.hero {
+  text-align: center;
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
+  background: radial-gradient(
+    ellipse at top,
+    color-mix(in srgb, var(--color-primary) 9%, transparent),
+    transparent 65%
+  );
+}
+
+.hero h1 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+}
+
+.hero h1 .accent {
+  color: var(--color-primary);
+}
+
+.hero p {
+  margin: 0 auto var(--space-6);
+  max-width: calc(var(--container-max) * 0.6);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+}
+
+/* Knoppen: het krachtigere actieblauw uit het origineel, met hover-lift en focus-staat. */
+
 .cta {
   display: inline-block;
   padding: var(--space-3) var(--space-6);
-  background: var(--color-primary);
-  color: var(--color-primary-contrast);
+  background: var(--color-action);
+  color: var(--color-action-contrast);
   font-weight: 600;
   text-decoration: none;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
+  transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
 }
 
 .cta:hover,
 .cta:focus {
+  background: var(--color-action-hover);
+  color: var(--color-action-contrast);
   box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.cta:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .highlights h2,
@@ -77,6 +147,8 @@ footer nav {
   margin: 0 0 var(--space-4);
   font-size: var(--font-size-xl);
 }
+
+/* USP-kaarten: drie kolommen op breed scherm zoals het origineel, met icoon-chip en hover. */
 
 .highlights ul {
   margin: 0;
@@ -86,13 +158,46 @@ footer nav {
   gap: var(--space-6);
 }
 
+@media (min-width: 700px) {
+  .highlights ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.highlights li {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.highlights li:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-lg);
+  line-height: 1;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--color-primary) 15%, transparent);
+}
+
 .highlights h3 {
   margin: 0 0 var(--space-2);
   font-size: var(--font-size-lg);
 }
 
 /* Pricing (sectietype "pricing"): prijaskaarten volledig op Basis 0-tokens —
-   geen eigen waarden, alleen losse classnamen. */
+   geen eigen waarden, alleen losse classnamen. Absolute badge-pill op de featured-kaart,
+   featured met eigen surface-token, features met checkmark (CSS-content, geen client-side JS). */
 
 .pricing {
   text-align: center;
@@ -103,17 +208,17 @@ footer nav {
   font-size: var(--font-size-xl);
 }
 
-.pricing p {
-  margin: 0 0 var(--space-6);
+.pricing > p {
+  margin: 0 0 var(--space-8);
   color: var(--color-text-muted);
 }
 
 .pricing-cards {
-  margin: 0;
+  margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-8);
   text-align: left;
 }
 
@@ -124,24 +229,38 @@ footer nav {
 }
 
 .pricing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-6);
+  transition: border-color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.pricing-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .pricing-featured {
   border-color: var(--color-primary);
+  background: var(--color-surface-featured);
 }
 
 .pricing-badge {
-  display: inline-block;
-  margin: 0 0 var(--space-2);
+  position: absolute;
+  top: calc(-1 * var(--space-3));
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
   padding: var(--space-1) var(--space-4);
   background: var(--color-primary);
   color: var(--color-primary-contrast);
   font-size: var(--font-size-sm);
-  font-weight: 600;
+  font-weight: 700;
+  white-space: nowrap;
   border-radius: var(--radius-full);
 }
 
@@ -153,8 +272,9 @@ footer nav {
 .pricing-price {
   margin: 0 0 var(--space-4);
   font-size: var(--font-size-2xl);
-  font-weight: 700;
+  font-weight: 800;
   line-height: var(--line-height-tight);
+  color: var(--color-text);
 }
 
 .pricing-suffix {
@@ -165,9 +285,10 @@ footer nav {
 }
 
 .pricing-card ul {
-  margin: 0 0 var(--space-4);
+  margin: 0 0 var(--space-6);
   padding: 0;
   list-style: none;
+  flex-grow: 1;
 }
 
 .pricing-card li {
@@ -175,8 +296,32 @@ footer nav {
   color: var(--color-text-muted);
 }
 
-.highlights p,
+.pricing-card li::before {
+  content: "✓";
+  color: var(--color-primary);
+  font-weight: 700;
+  margin-right: var(--space-2);
+}
+
+.pricing-card .cta {
+  align-self: center;
+  width: 100%;
+  text-align: center;
+}
+
+/* Contactblok: gecentreerd zoals de contact-sectie in het origineel. */
+
+.contact-block {
+  text-align: center;
+}
+
 .contact-block p {
+  margin: 0 auto;
+  max-width: calc(var(--container-max) * 0.6);
+  color: var(--color-text-muted);
+}
+
+.highlights p {
   margin: 0;
   color: var(--color-text-muted);
 }
@@ -186,6 +331,10 @@ footer {
   padding: var(--space-6);
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
+}
+
+footer nav {
+  justify-content: center;
 }
 
 .debug {

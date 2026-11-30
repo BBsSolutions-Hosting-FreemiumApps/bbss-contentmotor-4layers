@@ -20,8 +20,8 @@ Het schema (`pages.schema.json`) definieert de toegestane `type`-waarden en verp
 
 | `type` | Verplichte velden |
 | :--- | :--- |
-| `hero` | `heading`, `subheading`, `ctaKey` (`primary` of `secondary`) |
-| `highlights` | `heading`, `items[]` met per item `title` + `body` |
+| `hero` | `heading`, `subheading`, `ctaKey` (`primary` of `secondary`) — optioneel `accentSuffix`: laatste zin van de kop in de accentkleur |
+| `highlights` | `heading`, `items[]` met per item `title` + `body` — optioneel `icon` (kort teken/emoji voor de icoon-chip) |
 | `page-header` | `heading`, `subheading` |
 | `contact-block` | `heading`, `body` |
 | `pricing` | `heading`, `items[]` met per item `title`, `price`, `features` (lijst niet-lege strings), `ctaKey` — optioneel `subheading` (sectie), `priceSuffix`, `badge`, `featured`, `ctaLabel` (item); de cta-href komt uit de globale `cta`-whitelist (altijd same-origin paden) |

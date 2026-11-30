@@ -41,7 +41,8 @@
       "sections": [
         {
           "type": "hero",
-          "heading": "Alles voor uw bedrijf. Automatisch.",
+          "heading": "Alles voor uw bedrijf.",
+          "accentSuffix": "Automatisch.",
           "subheading": "Wij zijn uw agency voor websites én automatisering. Nieuwe website laten maken? Voortaan loopt alles vanzelf: klanten sturen updates via telefoon, uw site werkt zichzelf bij.",
           "ctaKey": "primary"
         },
@@ -51,14 +52,17 @@
           "items": [
             {
               "title": "Volledige automatisering",
+              "icon": "🤖",
               "body": "Wij automatiseren wat u nu nog handmatig doet."
             },
             {
               "title": "Moderne websites",
+              "icon": "🌐",
               "body": "Snel, mobiel-first en vindbaar. Gebouwd om gevonden te worden en bezoekers om te zetten in klanten."
             },
             {
               "title": "Updates via telefoon",
+              "icon": "💬",
               "body": "Stuur een foto of spraakbericht via Telegram/WhatsApp: AI zet het om naar gepubliceerde webcontent."
             }
           ]
