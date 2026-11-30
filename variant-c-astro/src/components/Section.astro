@@ -1,0 +1,71 @@
+---
+import { cta } from '../lib/content.mjs';
+
+const { section } = Astro.props;
+
+// Onbekende ctaKey → fail-fast bij de build (geen stille fallback), zelfde regel als Variant A.
+let heroCta = null;
+if (section.type === 'hero') {
+  heroCta = cta[section.ctaKey];
+  if (!heroCta) throw new Error(`onbekende ctaKey "${section.ctaKey}" in sectie hero — voeg de cta toe aan cta in pages.json (of kies een bestaande key)`);
+}
+
+// Pricing-kaarten: cta-resolutie vóór het renderen (zelfde fail-fast-regel als Variant A);
+// ctaLabel is optioneel de zichtbare knoptekst per kaart.
+let pricingCards = [];
+if (section.type === 'pricing') {
+  pricingCards = (section.items ?? []).map((item) => {
+    const c = cta[item.ctaKey];
+    if (!c) throw new Error(`onbekende ctaKey "${item.ctaKey}" in sectie pricing — voeg de cta toe aan cta in pages.json (of kies een bestaande key)`);
+    return { item, cta: c };
+  });
+}
+---
+{section.type === 'hero' && (
+  <section class="hero">
+    <h1>{section.heading}{section.accentSuffix && <Fragment><br /><span class="accent">{section.accentSuffix}</span></Fragment>}</h1>
+    <p>{section.subheading}</p>
+    <a class="cta" href={heroCta.href}>{heroCta.label}</a>
+  </section>
+)}
+{section.type === 'highlights' && (
+  <section class="highlights">
+    <h2>{section.heading}</h2>
+    <ul>
+      {section.items.map((item) => (
+        <li>{item.icon && <span class="highlight-icon">{item.icon}</span>}<h3>{item.title}</h3><p>{item.body}</p></li>
+      ))}
+    </ul>
+  </section>
+)}
+{section.type === 'page-header' && (
+  <section class="page-header">
+    <h1>{section.heading}</h1>
+    <p>{section.subheading}</p>
+  </section>
+)}
+{section.type === 'contact-block' && (
+  <section class="contact-block">
+    <h2>{section.heading}</h2>
+    <p>{section.body}</p>
+  </section>
+)}
+{section.type === 'pricing' && (
+  <section class="pricing">
+    <h2>{section.heading}</h2>
+    {section.subheading && <p>{section.subheading}</p>}
+    <ul class="pricing-cards">
+      {pricingCards.map(({ item, cta: c }) => (
+        <li class={`pricing-card${item.featured ? ' pricing-featured' : ''}`}>
+          {item.badge && <p class="pricing-badge">{item.badge}</p>}
+          <h3>{item.title}</h3>
+          <p class="pricing-price">{item.price}{item.priceSuffix && <span class="pricing-suffix">{item.priceSuffix}</span>}</p>
+          <ul>
+            {item.features.map((f) => <li>{f}</li>)}
+          </ul>
+          <a class="cta" href={c.href}>{item.ctaLabel ?? c.label}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

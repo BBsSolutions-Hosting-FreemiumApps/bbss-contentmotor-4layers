@@ -43,6 +43,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 - **Live domein (bestemming voor de LIVE-variant):** `https://www.bbss-solutions.example` (DNS-neutrale placeholder — in te vullen bij echte provisioning)
 - **Actieve LIVE-variant:** geen (klantkopie) — kies A, B of C bij de eerste livegang
 - **Laatste sync met Basis 0:** 30-11-2026, Ronde 1 design-sync 563a9e4 (accent-hero, icoon-USP's, prijaskaarten) — Variant A synchroon en staging-geverifieerd; B en C: n.v.t. (standby)
+- **Variant C-astro (C2, standby):** Astro-implementatie in `/variant-c-astro/` — zie de extra rij in de tabel hieronder; geen livegang, geen preview-deploy (zie `CHANGELOG.md`).
 
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |
@@ -50,6 +51,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 | **Variant A** | Statisch / SSG (geen framework, geen server) | `STANDBY` | `https://bbss-contentmotor-4layers.pages.dev` (staging/preview-placeholder) |
 | **Variant B** | WordPress + CrocoBuilder | `STANDBY` | `https://staging.bbss-solutions.example` (staging-placeholder — het hoofddomein is bestemming, geen actieve status) |
 | **Variant C** | Framework (Next.js / Astro) | `STANDBY` | `https://c.bbss-solutions.example` (staging/preview-placeholder) |
+| **Variant C-astro** | Astro (C2, static output) — implementatie in `/variant-c-astro/` | `STANDBY` | `https://c-astro.bbss-solutions.example` (staging/preview-placeholder; nog niet gedeployed) |
 
 ## Kort wissel-overzicht (maximaal 1 variant LIVE — status altijd vóór DNS)
 1. Controleer of de doelvariant synchroon loopt met `basis-0/` en `CHANGELOG.md`: `synchroon` = `variants.<id>.basis0_commit` is ingevuld en gelijk aan de commit van de doorgevoerde basis-0-wijziging, én er staat geen open sync-vinkje (`[ ]`) voor die variant in `CHANGELOG.md`.

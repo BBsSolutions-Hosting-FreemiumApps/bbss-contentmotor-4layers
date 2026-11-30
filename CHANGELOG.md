@@ -7,6 +7,23 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - **Sync-checkboxsemantiek:** `[ ]` = sync/test voor die variant is nog niet uitgevoerd; `[x]` = uitgevoerd, met vermelding van het type (`bronwijziging`, `documentatie-sync`, `staging-geverifieerd`, `live-deployed`). Wie de wijziging doorvoert, vinkt af — met verwijzing naar de commit of PR waar dat vastligt.
 - Een open `[ ]`-vinkje bij een variant **blokkeert** een live-wissel naar die variant totdat de sync is uitgevoerd en afgevinkt (zie het wissel-overzicht in `STATUS.md`, stap 1).
 
+## [2026-11-30] - Ronde 2: Variant C-astro (C2) als STANDBY-implementatie — geen livegang (issue #3)
+### auteur
+- Vibe (regisseur/bouwer) — in opdracht van Ben TurnOK (projecteigenaar); volledig via GitHub API; directe commit op `main` (bouwfase, één bouwer; Ben = eindkeuring, issue #3 open).
+### reden
+- Fase 3 uit de vaste werkwijze: Variant C concretiseren als Astro-standby (C2 uit `AGENTS.md` sectie 1) zonder livegang, gespiegeld aan de bewezen pasmit-implementatie. Alle vijf pagina's worden bij build-tijd gerenderd uit `basis-0/content/pages.json` (enige contentbron, ingelezen via `getStaticPaths` — geen teksten gekopieerd naar .astro-bestanden), met dezelfde sectietypes als Variant A incl. de Ronde-1-uitbreidingen (`hero` met optionele `accentSuffix`-accentregel, `highlights` met icoon-chips per item, `pricing` met badge-pill, featured-kaart, `priceSuffix` en per-kaart `ctaLabel` via de globale cta-whitelist met fail-fast op onbekende `ctaKey`, `page-header`, `contact-block`). Styling importeert `basis-0/tokens/tokens.css` als :root-bron en hergebruikt `variant-a-static/src/theme.css` — geen nieuwe kleuren, spacing of radiussen. Geen client-side JS. Basis 0, Variant A en Variant B blijven ongewijzigd; niets wordt gedeployed of live gezet.
+### Aangelegd
+- `variant-c-astro/`: Astro-project (`package.json`, `astro.config.mjs`, `src/lib/content.mjs` (whitelist-only leeslaag), `src/layouts/Layout.astro`, `src/components/Section.astro`, `src/pages/[...slug].astro`), `.gitignore` (node_modules, dist, .astro, package-lock), `test/build-output.test.mjs` en `README.md`. Geen `public/`-assets: deze klantkopie heeft geen afbeeldingen in `pages.json`.
+- `.github/workflows/validate.yml`: extra CI-stap "Variant C-astro — npm install + build + output-tests" — bewuste uitbreiding t.o.v. de pasmit-kopie, omdat `npm install` in de Vibe-sandbox verboden is: de astro build + output-tests worden in CI geverifieerd in plaats van lokaal. Alle overige controles (validate-content, tokens --check, ajv, governance, variant-a, scripts) blijven lokaal vóór de push gedraaid.
+- `STATUS.md`: rij + bullet voor Variant C-astro op `STANDBY` (frontmatter a/b/c ongewijzigd; geen live-wissel, dus `last_switch` onaangeroerd; host `https://c-astro.bbss-solutions.example` DNS-neutraal).
+- `README.md` + `docs/index.html`: readme-sync — `variant-c-astro/` toegevoegd aan de variantlijst en een eigen docs-kaart.
+### Verificatie
+- Astro build + output-tests: geverifieerd via de nieuwe CI-stap op `main` (npm verboden in de bouwsandbox); alle overige suites lokaal groen vóór de push (validate-content, tokens --check, ajv-schema, governance, 58/58 variant-a, 22/22 scripts). CI Validate volledig groen afgevangen op de push-commit.
+### Sync-status naar varianten
+- [ ] Variant A (Statisch / SSG) — ongewijzigd (geen basis-0-wijziging deze ronde; geen sync nodig)
+- [ ] Variant B (WordPress) — n.v.t. (standby; geen basis-0-sync deze ronde)
+- [x] Variant C (Framework) — nieuw: `variant-c-astro` (C2/Astro) als standby-implementatie; build + output-tests geverifieerd in CI (zie Verificatie)
+
 ## [2026-11-30] - Ronde 1: design-sync met de originele one-pager (accent-hero, icoon-USP's, strakkere prijaskaarten)
 ### auteur
 - Vibe (regisseur/bouwer) — in opdracht van Ben TurnOK (projecteigenaar); volledig via GitHub API; issue #2.
