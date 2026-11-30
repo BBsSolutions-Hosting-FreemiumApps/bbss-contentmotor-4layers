@@ -24,7 +24,7 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - De featured-kleur #182949 en het knopblauw #0b6cff zijn als tokens in Basis 0 opgenomen (via het tokenpad, geen eigen waarden in de variant).
 - Knoppen gebruiken `action`-tokens; accentkleur `primary` (#4da3ff) blijft voor accent-tekst, borders en badge (zoals in het origineel).
 ### Sync-status naar varianten
-- [x] Variant A (Statisch / SSG) — bronwijziging (tokens, schema, content, renderer, thema, allowlist, validator en tests in dezelfde commit; lokaal volledig groen)
+- [x] Variant A (Statisch / SSG) — bronwijziging (tokens, schema, content, renderer, thema, allowlist, validator en tests in dezelfde commit; lokaal volledig groen); [x] staging-geverifieerd (preview-deploy van main 563a9e4 via Cloudflare Pages Direct Upload, deployment 58a63b98 op `https://bbss-contentmotor-4layers.pages.dev`; healthcheck pass 30-11-2026: 7/7 routes HTTP 200 en byte-identiek aan de lokale build, `X-Robots-Tag: noindex, nofollow` actief via `_headers`; geen livegang)
 - [ ] Variant B (WordPress) — n.v.t. (standby; bij een latere B-ronde mapt de accent-hero naar een CrocoBuilder-hero en de icoon-chips naar infobox-iconen)
 - [ ] Variant C (Framework) — n.v.t. (standby; geen basis-0-sync deze ronde)
 

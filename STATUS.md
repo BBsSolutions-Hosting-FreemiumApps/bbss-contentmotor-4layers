@@ -17,9 +17,9 @@ variants:
   a:
     status: standby                    # standby | live
     preview_url: "https://bbss-contentmotor-4layers.pages.dev"  # Fase 4-staging (Cloudflare Pages, noindex); de staging-host staat in de governance-allowlist; live-bestemming staat in live_domain (placeholder)
-    basis0_commit: "5922369c47cc9ead610b3c1c81e425ff79f758d3"   # content-integratie (pricing + BBs-content) op main; Variant A synchroon
-    deploy_commit: "5922369c47cc9ead610b3c1c81e425ff79f758d3"  # preview-deploy van deze main-stand (Pages-deployment 905f6131)
-    test_status: "pass 2026-11-30 — lokaal volledig groen (validate-content, tokens --check, governance, ajv-schema, 54/54 variant-a, 22/22 scripts, build- en serve-smoke) én healthcheck staging: 7/7 routes HTTP 200, byte-identiek (md5), X-Robots-Tag noindex"
+    basis0_commit: "563a9e4d89d2b6270be22b3059d0ea1140d1f71c"   # Ronde 1 design-sync (accent-hero, icoon-USP's, prijaskaarten) op main; Variant A synchroon
+    deploy_commit: "563a9e4d89d2b6270be22b3059d0ea1140d1f71c"  # preview-deploy van deze main-stand (Pages-deployment 58a63b98)
+    test_status: "pass 2026-11-30 (Ronde 1) — lokaal volledig groen (validate-content, tokens --check, governance, ajv-schema, 58/58 variant-a, 22/22 scripts, build- en serve-smoke) én healthcheck staging: 7/7 routes HTTP 200, byte-identiek (md5), X-Robots-Tag noindex; accent-regel, icoon-chips en badge geverifieerd in de output"
   b:
     status: standby
     preview_url: "https://staging.bbss-solutions.example"
@@ -42,7 +42,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 
 - **Live domein (bestemming voor de LIVE-variant):** `https://www.bbss-solutions.example` (DNS-neutrale placeholder — in te vullen bij echte provisioning)
 - **Actieve LIVE-variant:** geen (klantkopie) — kies A, B of C bij de eerste livegang
-- **Laatste sync met Basis 0:** 30-11-2026, content-integratie 5922369 (pricing + BBs-content) — Variant A synchroon en staging-geverifieerd; B en C: n.v.t. (standby)
+- **Laatste sync met Basis 0:** 30-11-2026, Ronde 1 design-sync 563a9e4 (accent-hero, icoon-USP's, prijaskaarten) — Variant A synchroon en staging-geverifieerd; B en C: n.v.t. (standby)
 
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |
