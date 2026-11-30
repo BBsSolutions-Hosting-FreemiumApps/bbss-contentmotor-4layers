@@ -23,6 +23,10 @@ const pages = source.pages;
 const routeFile = (slug) => join(dist, slug === '/' ? 'index.html' : `${slug.slice(1)}/index.html`);
 const readRoute = (slug) => readFileSync(routeFile(slug), 'utf8');
 
+// Astro escape't tekstuele waarden naar HTML-entities (bijv. "&" → "&amp;");
+// verwachte waarden uit pages.json daarom met dezelfde escaping vergelijken.
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 test('build-output bestaat (dist/)', () => {
   assert.ok(existsSync(dist), 'dist/ ontbreekt — draai eerst npm run build');
 });
@@ -35,9 +39,9 @@ test('alle pagina-slugs uit pages.json bestaan als route in dist/', () => {
 test('elke pagina toont title en meta description uit pages.json', () => {
   for (const page of pages) {
     const html = readRoute(page.slug);
-    assert.ok(html.includes(`<title>${page.title}</title>`), `titel ontbreekt op ${page.slug}`);
+    assert.ok(html.includes(`<title>${esc(page.title)}</title>`), `titel ontbreekt op ${page.slug}`);
     assert.ok(
-      html.includes(`<meta name="description" content="${page.description}">`),
+      html.includes(`<meta name="description" content="${esc(page.description)}">`),
       `meta description ontbreekt op ${page.slug}`
     );
   }
@@ -51,14 +55,14 @@ test('homepage bevat accent-regel, icoon-chips en de pricing-kaarten uit pages.j
   const pricing = home.sections.find((s) => s.type === 'pricing');
 
   // Hero: kop + optionele accentSuffix in de accentkleur (zelfde markup als Variant A).
-  assert.ok(html.includes(`<span class="accent">${hero.accentSuffix}</span>`), 'accent-regel ontbreekt');
-  assert.ok(html.includes(hero.heading), 'hero-kop ontbreekt');
+  assert.ok(html.includes(`<span class="accent">${esc(hero.accentSuffix)}</span>`), 'accent-regel ontbreekt');
+  assert.ok(html.includes(esc(hero.heading)), 'hero-kop ontbreekt');
 
   // Highlights: één icoon-chip per item mét icon.
   const icons = html.match(/class="highlight-icon"/g) ?? [];
   const iconItems = highlights.items.filter((i) => i.icon);
   assert.equal(icons.length, iconItems.length, `${iconItems.length} highlight-icon-chips verwacht`);
-  for (const item of iconItems) assert.ok(html.includes(item.icon), `icoon ontbreekt: ${item.icon}`);
+  for (const item of iconItems) assert.ok(html.includes(esc(item.icon)), `icoon ontbreekt: ${item.icon}`);
 
   // Pricing: kaarten, featured, badge, prijs + suffix, features en per-kaart cta.
   assert.equal(pricing.items.length, 2, 'pages.json bevat 2 pricing-items');
@@ -66,13 +70,13 @@ test('homepage bevat accent-regel, icoon-chips en de pricing-kaarten uit pages.j
   assert.equal(cards.length, 2, '2 pricing-kaarten verwacht');
   assert.equal(html.match(/class="pricing-card pricing-featured"/g)?.length ?? 0, 1, 'precies 1 featured-kaart verwacht');
   for (const item of pricing.items) {
-    assert.ok(html.includes(`<h3>${item.title}</h3>`), `prijstitel ontbreekt: ${item.title}`);
-    assert.ok(html.includes(item.price), `prijs ontbreekt: ${item.price}`);
-    assert.ok(html.includes(`<span class="pricing-suffix">${item.priceSuffix}</span>`), `priceSuffix ontbreekt bij ${item.title}`);
-    assert.ok(html.includes(`>${item.ctaLabel}</a>`), `ctaLabel ontbreekt bij ${item.title}`);
-    for (const f of item.features) assert.ok(html.includes(f), `feature ontbreekt: ${f}`);
+    assert.ok(html.includes(`<h3>${esc(item.title)}</h3>`), `prijstitel ontbreekt: ${item.title}`);
+    assert.ok(html.includes(esc(item.price)), `prijs ontbreekt: ${item.price}`);
+    assert.ok(html.includes(`<span class="pricing-suffix">${esc(item.priceSuffix)}</span>`), `priceSuffix ontbreekt bij ${item.title}`);
+    assert.ok(html.includes(`>${esc(item.ctaLabel)}</a>`), `ctaLabel ontbreekt bij ${item.title}`);
+    for (const f of item.features) assert.ok(html.includes(esc(f)), `feature ontbreekt: ${f}`);
   }
-  assert.ok(html.includes('<p class="pricing-badge">Meest gekozen</p>'), 'badge "Meest gekozen" ontbreekt');
+  assert.ok(html.includes(`<p class="pricing-badge">${esc('Meest gekozen')}</p>`), 'badge "Meest gekozen" ontbreekt');
 });
 
 test('de gebundelde CSS bevat de tokens én het theme', () => {

@@ -18,7 +18,7 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - `STATUS.md`: rij + bullet voor Variant C-astro op `STANDBY` (frontmatter a/b/c ongewijzigd; geen live-wissel, dus `last_switch` onaangeroerd; host `https://c-astro.bbss-solutions.example` DNS-neutraal).
 - `README.md` + `docs/index.html`: readme-sync — `variant-c-astro/` toegevoegd aan de variantlijst en een eigen docs-kaart.
 ### Verificatie
-- Astro build + output-tests: geverifieerd via de nieuwe CI-stap op `main` (npm verboden in de bouwsandbox); alle overige suites lokaal groen vóór de push (validate-content, tokens --check, ajv-schema, governance, 58/58 variant-a, 22/22 scripts). CI Validate volledig groen afgevangen op de push-commit.
+- Astro build + output-tests: geverifieerd via de nieuwe CI-stap op `main` (npm verboden in de bouwsandbox); de astro build bouwt alle 5 routes en de output-tests vergelijken met HTML-escaping (`&` → `&amp;`, zoals Astro rendert). Alle overige suites lokaal groen vóór de push (validate-content, tokens --check, ajv-schema, governance, 58/58 variant-a, 22/22 scripts). CI Validate volledig groen afgevangen op de push-commit.
 ### Sync-status naar varianten
 - [ ] Variant A (Statisch / SSG) — ongewijzigd (geen basis-0-wijziging deze ronde; geen sync nodig)
 - [ ] Variant B (WordPress) — n.v.t. (standby; geen basis-0-sync deze ronde)
