@@ -17,9 +17,9 @@ variants:
   a:
     status: standby                    # standby | live
     preview_url: "https://bbss-contentmotor-4layers.pages.dev"  # Fase 4-staging (Cloudflare Pages, noindex); de staging-host staat in de governance-allowlist; live-bestemming staat in live_domain (placeholder)
-    basis0_commit: null                  # klantkopie-aanmaak: nog geen basis-0-sync na de kopie
-    deploy_commit: null                 # klantkopie: nog geen preview-deploy
-    test_status: null                   # klantkopie-aanmaak: nog geen testronde gedraaid op deze kopie
+    basis0_commit: "5922369c47cc9ead610b3c1c81e425ff79f758d3"   # content-integratie (pricing + BBs-content) op main; Variant A synchroon
+    deploy_commit: "5922369c47cc9ead610b3c1c81e425ff79f758d3"  # preview-deploy van deze main-stand (Pages-deployment 905f6131)
+    test_status: "pass 2026-11-30 — lokaal volledig groen (validate-content, tokens --check, governance, ajv-schema, 54/54 variant-a, 22/22 scripts, build- en serve-smoke) én healthcheck staging: 7/7 routes HTTP 200, byte-identiek (md5), X-Robots-Tag noindex"
   b:
     status: standby
     preview_url: "https://staging.bbss-solutions.example"
@@ -42,7 +42,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 
 - **Live domein (bestemming voor de LIVE-variant):** `https://www.bbss-solutions.example` (DNS-neutrale placeholder — in te vullen bij echte provisioning)
 - **Actieve LIVE-variant:** geen (klantkopie) — kies A, B of C bij de eerste livegang
-- **Laatste sync met Basis 0:** klantkopie-aanmaak (30-11-2026) — Variant A synchroon met de kopie-baseline; B en C: n.v.t. (standby)
+- **Laatste sync met Basis 0:** 30-11-2026, content-integratie 5922369 (pricing + BBs-content) — Variant A synchroon en staging-geverifieerd; B en C: n.v.t. (standby)
 
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |
