@@ -24,42 +24,79 @@
   },
   "cta": {
     "primary": {
-      "label": "Plan een kennismaking",
-      "href": "/contact"
+      "label": "Bekijk de pakketten",
+      "href": "/"
     },
     "secondary": {
-      "label": "Bekijk diensten",
-      "href": "/diensten"
+      "label": "Neem contact op",
+      "href": "/contact"
     }
   },
   "pages": [
     {
       "id": "home",
       "slug": "/",
-      "title": "[Klantnaam] — Heldere oplossingen die direct werken",
-      "description": "Kernomschrijving van het aanbod, de doelgroep en het belangrijkste resultaat voor de klant.",
+      "title": "BBs Solutions — Websites & Automatisering",
+      "description": "Agency voor websites en automatisering: nieuwe website inclusief automatisering vanaf €375.",
       "sections": [
         {
           "type": "hero",
-          "heading": "Sterke hoofdtitel voor de klant",
-          "subheading": "Korte ondersteunende zin over wat de klant krijgt en waarom het relevant is.",
+          "heading": "Alles voor uw bedrijf. Automatisch.",
+          "subheading": "Wij zijn uw agency voor websites én automatisering. Nieuwe website laten maken? Voortaan loopt alles vanzelf: klanten sturen updates via telefoon, uw site werkt zichzelf bij.",
           "ctaKey": "primary"
         },
         {
           "type": "highlights",
-          "heading": "Belangrijkste voordelen",
+          "heading": "Waarom BBs Solutions",
           "items": [
             {
-              "title": "Voordeel 1",
-              "body": "Korte, concrete toelichting op het eerste kernpunt."
+              "title": "Volledige automatisering",
+              "body": "Wij automatiseren wat u nu nog handmatig doet."
             },
             {
-              "title": "Voordeel 2",
-              "body": "Korte, concrete toelichting op het tweede kernpunt."
+              "title": "Moderne websites",
+              "body": "Snel, mobiel-first en vindbaar. Gebouwd om gevonden te worden en bezoekers om te zetten in klanten."
             },
             {
-              "title": "Voordeel 3",
-              "body": "Korte, concrete toelichting op het derde kernpunt."
+              "title": "Updates via telefoon",
+              "body": "Stuur een foto of spraakbericht via Telegram/WhatsApp: AI zet het om naar gepubliceerde webcontent."
+            }
+          ]
+        },
+        {
+          "type": "pricing",
+          "heading": "Onze pakketten",
+          "subheading": "Transparante prijzen, geen verrassingen.",
+          "items": [
+            {
+              "title": "Basis",
+              "price": "€375",
+              "priceSuffix": ",- eenmalig",
+              "featured": false,
+              "features": [
+                "Nieuwe moderne website (mobiel-first)",
+                "Basis automatisering inbegrepen",
+                "Contactformulier & Google-vindbaar",
+                "Oplevering binnen 2 weken"
+              ],
+              "ctaKey": "secondary",
+              "ctaLabel": "Kies Basis"
+            },
+            {
+              "title": "Premium",
+              "price": "€675",
+              "priceSuffix": ",- eenmalig",
+              "badge": "Meest gekozen",
+              "featured": true,
+              "features": [
+                "Alles uit Basis",
+                "Volledige AI-automatisering (foto/spraak → website)",
+                "Klanten updaten via Telegram/WhatsApp",
+                "SEO-herschrijving door AI",
+                "Prioriteit & uitgebreide ondersteuning"
+              ],
+              "ctaKey": "secondary",
+              "ctaLabel": "Kies Premium"
             }
           ]
         }
@@ -68,46 +105,46 @@
     {
       "id": "diensten",
       "slug": "/diensten",
-      "title": "Diensten — [Klantnaam]",
-      "description": "Overzicht van de belangrijkste diensten en werkwijze.",
+      "title": "Diensten — BBs Solutions",
+      "description": "Overzicht van de diensten: nieuwe websites, automatisering en AI-contentupdates via telefoon.",
       "sections": [
         {
           "type": "page-header",
           "heading": "Onze diensten",
-          "subheading": "Duidelijke opbouw die makkelijk te mappen is naar blokken, secties of componenten."
+          "subheading": "Nieuwe website, automatisering of beide: kies het Basis- of Premium-pakket en wij regelen de rest, inclusief AI-verwerking van uw updates."
         }
       ]
     },
     {
       "id": "over-ons",
       "slug": "/over-ons",
-      "title": "Over ons — [Klantnaam]",
-      "description": "Korte introductie van het team, de werkwijze en de achtergrond van het bedrijf.",
+      "title": "Over ons — BBs Solutions",
+      "description": "BBs Solutions: uw agency voor websites én automatisering, met AI als vaste kracht.",
       "sections": [
         {
           "type": "page-header",
           "heading": "Over ons",
-          "subheading": "Korte introductie van het team en de werkwijze."
+          "subheading": "BBs Solutions is uw agency voor websites én automatisering: slim werken met AI, ingericht en bijgehouden."
         }
       ]
     },
     {
       "id": "contact",
       "slug": "/contact",
-      "title": "Contact — [Klantnaam]",
+      "title": "Contact — BBs Solutions",
       "description": "Neem direct contact op voor vragen of een vrijblijvend gesprek.",
       "sections": [
         {
           "type": "contact-block",
-          "heading": "Direct contact",
-          "body": "Vul het formulier in of neem rechtstreeks contact op via de bekende kanalen."
+          "heading": "Interesse?",
+          "body": "Bel, app of mail: u ontvangt binnen een dag een eerlijk advies. Mail: bensmit2027@bbss.pro."
         }
       ]
     },
     {
       "id": "privacy",
       "slug": "/privacy",
-      "title": "Privacy — [Klantnaam]",
+      "title": "Privacy — BBs Solutions",
       "description": "Privacyverklaring en informatie over de verwerking van persoonsgegevens.",
       "sections": [
         {

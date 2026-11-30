@@ -39,6 +39,33 @@ const renderSection = (s, cta) => {
   <h2>${escapeHtml(s.heading)}</h2>
   <p>${escapeHtml(s.body)}</p>
 </section>`;
+    case 'pricing': {
+      // Prijaskaarten uit Basis 0: item-cta's lopen via de globale cta-whitelist (same-origin);
+      // ctaKey fail-fast zoals bij hero; ctaLabel is optioneel de zichtbare knoptekst per kaart.
+      const cards = (s.items ?? []).map((i) => {
+        const c = cta[i.ctaKey];
+        if (!c) throw new Error(`onbekende ctaKey "${i.ctaKey}" in sectie "pricing" — voeg de cta toe aan cta in pages.json (of kies een bestaande key)`);
+        const featured = i.featured ? ' pricing-featured' : '';
+        const badge = i.badge ? `  <p class="pricing-badge">${escapeHtml(i.badge)}</p>\n` : '';
+        const suffix = i.priceSuffix ? `<span class="pricing-suffix">${escapeHtml(i.priceSuffix)}</span>` : '';
+        const features = (i.features ?? []).map((f) => `    <li>${escapeHtml(f)}</li>`).join('\n');
+        return `<li class="pricing-card${featured}">
+${badge}  <h3>${escapeHtml(i.title)}</h3>
+  <p class="pricing-price">${escapeHtml(i.price)}${suffix}</p>
+  <ul>
+${features}
+  </ul>
+  <a class="cta" href="${escapeHtml(c.href)}">${escapeHtml(i.ctaLabel ?? c.label)}</a>
+</li>`;
+      }).join('\n');
+      const sub = s.subheading ? `\n  <p>${escapeHtml(s.subheading)}</p>` : '';
+      return `<section class="pricing">
+  <h2>${escapeHtml(s.heading)}</h2>${sub}
+  <ul class="pricing-cards">
+${cards}
+  </ul>
+</section>`;
+    }
     default:
       throw new Error(`onbekend sectietype "${s?.type}" — uitbreiden in pages.schema.json`);
   }

@@ -24,6 +24,7 @@ Het schema (`pages.schema.json`) definieert de toegestane `type`-waarden en verp
 | `highlights` | `heading`, `items[]` met per item `title` + `body` |
 | `page-header` | `heading`, `subheading` |
 | `contact-block` | `heading`, `body` |
+| `pricing` | `heading`, `items[]` met per item `title`, `price`, `features` (lijst niet-lege strings), `ctaKey` — optioneel `subheading` (sectie), `priceSuffix`, `badge`, `featured`, `ctaLabel` (item); de cta-href komt uit de globale `cta`-whitelist (altijd same-origin paden) |
 
 Een nieuw sectietype wordt eerst in `pages.schema.json` en deze tabel vastgelegd (met `CHANGELOG.md`-entry) voordat renderers het gebruiken.
 

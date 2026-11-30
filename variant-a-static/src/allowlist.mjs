@@ -8,11 +8,16 @@ const NAV_FIELDS = ['label', 'slug'];
 const CTA_FIELDS = ['label', 'href'];
 const PAGE_FIELDS = ['id', 'slug', 'title', 'description', 'sections'];
 const ITEM_FIELDS = ['title', 'body'];
+// Pricing-items (sectietype "pricing") hebben eigen velden; de cta-href komt uit de globale
+// cta-whitelist (same-origin), het optionele ctaLabel is alleen de zichtbare knoptekst.
+const PRICING_ITEM_FIELDS = ['title', 'price', 'priceSuffix', 'badge', 'featured', 'features', 'ctaKey', 'ctaLabel'];
+const ITEM_FIELDS_BY_TYPE = { pricing: PRICING_ITEM_FIELDS };
 const SECTION_FIELDS = {
   hero: ['type', 'heading', 'subheading', 'ctaKey'],
   highlights: ['type', 'heading', 'items'],
   'page-header': ['type', 'heading', 'subheading'],
   'contact-block': ['type', 'heading', 'body'],
+  pricing: ['type', 'heading', 'subheading', 'items'],
 };
 
 const pick = (obj, fields) => {
@@ -66,7 +71,10 @@ export function toPublicDto(source) {
     const page = pick(p, PAGE_FIELDS);
     page.sections = (p.sections ?? []).map((s) => {
       const out = pick(s, SECTION_FIELDS[s?.type] ?? ['type']);
-      if (Array.isArray(out.items)) out.items = out.items.map((i) => pick(i, ITEM_FIELDS));
+      if (Array.isArray(out.items)) {
+        const itemFields = ITEM_FIELDS_BY_TYPE[s?.type] ?? ITEM_FIELDS;
+        out.items = out.items.map((i) => pick(i, itemFields));
+      }
       return out;
     });
     return page;

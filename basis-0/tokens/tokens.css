@@ -9,13 +9,13 @@
 
 :root {
   /* Kleuren */
-  --color-bg: #ffffff;
-  --color-surface: #f8f9fa;
-  --color-text: #111827;
-  --color-text-muted: #4b5563;
-  --color-primary: #1d4ed8;
-  --color-primary-contrast: #ffffff;
-  --color-border: #e5e7eb;
+  --color-bg: #0d1524;
+  --color-surface: #16213a;
+  --color-text: #eef3fa;
+  --color-text-muted: #a9b8cb;
+  --color-primary: #4da3ff;
+  --color-primary-contrast: #0d1524;
+  --color-border: #26344f;
 
   /* Typografie */
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -36,7 +36,7 @@
   --space-6: 1.5rem;
   --space-8: 2rem;
   --space-12: 3rem;
-  --container-max: 1200px;
+  --container-max: 900px;
 
   /* Borders & Radius */
   --radius-sm: 4px;

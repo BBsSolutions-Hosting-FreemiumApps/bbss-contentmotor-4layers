@@ -22,3 +22,23 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [ ] Variant B (WordPress) — n.v.t. (standby; geen basis-0-sync deze ronde)
 - [ ] Variant C (Framework) — n.v.t. (standby; geen basis-0-sync deze ronde)
 
+## [2026-11-30] - Agency-one-pager uit bbss-2911-nieuw-test-vibe omgezet naar Basis 0 + Variant A (incl. nieuw sectietype `pricing`)
+### auteur
+- Vibe (regisseur/bouwer) — in opdracht van Ben TurnOK (projecteigenaar); volledig via GitHub API.
+### reden
+- De agency-one-pager (hero, USP's, pakketten, contact) uit `bbss-2911-nieuw-test-vibe` (FastAPI Content Motor-repo, template `app/templates/site.html` + `static/style.css`) is volgens `MIGRATION.md` overgezet: content in Basis 0, rendering in Variant A. De Content Motor-backend (Telegram/Whisper/GPT) is bewust NIET overgenomen — dat blijft een aparte self-hosted service buiten het 4-lagenmodel; de site verwijst er alleen inhoudelijk naar (USP "Updates via telefoon", Premium-pakket).
+### Toegevoegd
+- **Basis 0:** nieuw sectietype `pricing` in `basis-0/content/pages.schema.json` (enum + verplichte item-velden `title`, `price`, `features`, `ctaKey`; optioneel `priceSuffix`, `badge`, `featured`, `ctaLabel` — cta-href altijd uit de globale cta-whitelist, same-origin) en de tabel in `basis-0/content/README.md`; `basis-0/figma/README.md` sectietypes-lijst bijgewerkt.
+- **Content:** alle teksten letterlijk uit de oude one-pager in `basis-0/content/pages.json`: hero, drie USP's (highlights) en beide pakketten met kenmerken en prijzen (€375/€675) op de homepage, contacttekst op `/contact`; diensten/over-ons/privacy met BBs Solutions-teksten op de bestaande sectietypes.
+- **Tokens:** het donkere palet uit de oude `static/style.css` is naar Basis 0-tokens genormaliseerd in `basis-0/tokens/tokens.json` (bg #0d1524, surface #16213a, text #eef3fa, textMuted #a9b8cb, primary #4da3ff, primaryContrast #0d1524, border #26344f; containerMax 900px) en `tokens.css` is met de repo-generator opnieuw gegenereerd (enige bron).
+- **Variant A:** `src/render.mjs` rendert `case 'pricing'` (prijaskaarten met optionele badge, featured-markering, kenmerkenlijst en per-kaart cta via de globale cta-whitelist, ctaKey fail-fast als bij hero; géén client-side JS); `src/theme.css` met prijaskaart-stijl volledig op Basis 0-tokens (alléén losse classnamen); `src/allowlist.mjs` filtert pricing-items op hun eigen whitelist-velden; `scripts/validate-content.mjs` valideert de pricing-items (verplichte velden, geen onbekende velden, niet-lege features-lijst, item-ctaKey bestaat in `cta`).
+- **Tests:** `variant-a-static/test/pricing.test.mjs` (5 tests: rendering/kaarten/badge/featured/cta-labels, guard-substringregel, DTO-whitelist, ctaKey fail-fast, build) en `guard.test.mjs` aangepast aan de ingevulde merknaam (placeholder-assert → BBs Solutions-assert).
+### Bewuste keuzes
+- Het inline jaar-script uit de oude footer is weggelaten (geen client-side JS in Variant A; het jaar kan bij de build worden vastgelegd).
+- De emoji-iconen uit de oude USP-kaarten zijn niet overgenomen (geen passend sectieveld; past niet in het token-systeem).
+- De dode `t.me/jouwbot`-link is vervangen door niets; contact loopt via het e-mailadres in de contacttekst. `mailto:info@bbssolutions.nl` uit de oude site is bewust niet overgenomen (ongeverifieerd domein); gebruikt is het bekende `bensmit2027@bbss.pro`.
+- De kleur `#182949` (featured-kaart in de oude site) is niet als nieuwe tokenwaarde overgenomen: de featured-markering loopt via `--color-primary` op de rand (geen nieuwe eigen waarden).
+### Sync-status naar varianten
+- [x] Variant A (Statisch / SSG) — bronwijziging (schema, content, tokens, renderer, thema, allowlist, validator en tests in dezelfde commit; lokaal volledig groen: validate-content, tokens `--check`, validate-governance, ajv-schema, volledige testsuite, build-smoke en serve-smoke)
+- [ ] Variant B (WordPress) — n.v.t. (standby; bij een latere B-ronde mapt de pricing-sectie naar een CrocoBuilder-prijstabel op staging)
+- [ ] Variant C (Framework) — n.v.t. (standby; geen basis-0-sync deze ronde)

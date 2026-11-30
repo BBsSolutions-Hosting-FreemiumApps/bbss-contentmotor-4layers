@@ -83,7 +83,10 @@ if (isMain) {
     highlights: ['heading', 'items'],
     'page-header': ['heading', 'subheading'],
     'contact-block': ['heading', 'body'],
+    pricing: ['heading', 'items'],
   };
+  const pricingItemRequired = ['title', 'price', 'features', 'ctaKey'];
+  const pricingItemAllowed = new Set([...pricingItemRequired, 'priceSuffix', 'badge', 'featured', 'ctaLabel']);
   const allowedSectionKeys = new Set(['type', 'heading', 'subheading', 'body', 'ctaKey', 'items']);
   for (const p of pages.pages) {
     for (const f of ['id', 'slug', 'title', 'description', 'sections'])
@@ -98,6 +101,19 @@ if (isMain) {
       for (const f of required[s.type]) if (!(f in s)) fail(`pagina "${p.id}": sectie "${s.type}" mist verplicht veld "${f}"`);
       for (const k of Object.keys(s)) if (!allowedSectionKeys.has(k)) fail(`pagina "${p.id}": sectie "${s.type}" heeft onbekend veld "${k}"`);
       if (s.ctaKey && !pages.cta[s.ctaKey]) fail(`pagina "${p.id}": ctaKey "${s.ctaKey}" bestaat niet in cta`);
+      // Pricing-items: verplichte velden, geen onbekende velden, features = niet-lege strings,
+      // item-ctaKey moet bestaan in de globale cta-whitelist (href is altijd same-origin).
+      if (s.type === 'pricing') {
+        if (!Array.isArray(s.items) || s.items.length < 1)
+          fail(`pagina "${p.id}": pricing-sectie moet minimaal één item hebben`);
+        for (const it of s.items) {
+          for (const f of pricingItemRequired) if (!(f in it)) fail(`pagina "${p.id}": pricing-item mist verplicht veld "${f}"`);
+          for (const k of Object.keys(it)) if (!pricingItemAllowed.has(k)) fail(`pagina "${p.id}": pricing-item heeft onbekend veld "${k}"`);
+          if (!Array.isArray(it.features) || it.features.length < 1 || it.features.some((x) => typeof x !== 'string' || !x.trim()))
+            fail(`pagina "${p.id}": pricing-item "${it.title ?? '?'}" moet een niet-lege features-lijst met strings hebben`);
+          if (!pages.cta[it.ctaKey]) fail(`pagina "${p.id}": pricing-item "${it.title ?? '?'}" heeft ctaKey "${it.ctaKey}" die niet bestaat in cta`);
+        }
+      }
     }
   }
   pass(`sections[] gevalideerd (${allowedTypes.length} toegestane types: ${allowedTypes.join(', ')})`);
