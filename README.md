@@ -3,6 +3,10 @@
 BBs Solutions-klantkopie van de agency starter-template: Basis 0 (Figma tokens & content) + 3 varianten (Statisch/SSG, WordPress/CrocoBuilder, Framework) — altijd maximaal 1 variant live. De agency-one-pager uit `bbss-2911-nieuw-test-vibe` (Content Motor-repo, template `app/templates/site.html`) is verwerkt in Basis 0, met het nieuwe sectietype `pricing` voor de pakketkaarten; de Content Motor-backend zelf blijft een aparte service buiten deze repo (zie `CHANGELOG.md`, 30-11-2026).
 
 ## Herkomst
+
+![Preview](preview.png)
+
+
 - Klantkopie van `agency-starter-4layers` (template-main 741d7b7, 30-11-2026, incl. t/m Ronde 22), aangemaakt door Vibe in opdracht van Ben TurnOK, volledig via GitHub API.
 - Bron van de content: `BBsSolutions-Hosting-FreemiumApps/bbss-2911-nieuw-test-vibe` (read-only gebruikt): de agency-one-pager (hero, USP's, pakketten, contact) is 1-op-1 als content in `basis-0/content/pages.json` overgenomen; de FastAPI Content Motor (Telegram/Whisper/GPT-backend) is bewust NIET overgenomen — dat blijft een aparte self-hosted service.
 - Wijzigingen t.o.v. de template: klantwaarden ingevuld (BBs Solutions, `www.bbss-solutions.example` DNS-neutraal), `STATUS.md`/`CHANGELOG.md` gereset voor de klantkopie, org/repo-URL's in `docs/` doorgezet naar deze repo, de guard-regel voor klantkopies (interne waarde als substring van een publieke waarde is geen lek) en de pricing-integratie.
